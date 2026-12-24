@@ -204,7 +204,11 @@ a { color: var(--link); }
   .details-list { padding: .3rem .8rem; }
   .details-list dd { padding-left: .75rem; }
 }
-.welcome { display: grid; grid-template-columns: 1fr 40%; align-items: center; gap: 2rem; }
+.welcome { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; }
+.welcome h1 { margin: 0; font-size: clamp(2rem, 4.5vw, 2.85rem); }
+.welcome .meeting-summary { margin: .75rem 0; }
+.welcome .meeting-summary strong { color: #b8daff; }
+.welcome p:last-child { margin-bottom: 0; }
 .welcome img { width: 100%; border-radius: 16px; }
 .panel, .experiment, #topics { padding: 1.2rem; margin-block: 1.5rem; border-radius: 14px; background: var(--card-bg); }
 .panel { border-left: 4px solid var(--link); }
@@ -254,7 +258,7 @@ summary { cursor: pointer; font-weight: bold; }
 @media (max-width: 879px) {
   .reading, .welcome { display: block; }
   #topics { position: static; max-height: none; }
-  .welcome img { max-height: 220px; object-fit: cover; }
+  .welcome img { margin-top: 1rem; max-height: 300px; object-fit: cover; }
 }
 @media (max-width: 560px) {
   .meeting { display: block; padding: 1rem .6rem; }

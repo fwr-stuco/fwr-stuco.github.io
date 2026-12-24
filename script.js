@@ -46,7 +46,8 @@ const dateLabel = date => new Date(date + 'T12:00:00Z').toLocaleDateString('en-U
   day: 'numeric',
   timeZone: 'UTC'
 });
-const policy = '<p>You’ll need to pass at least four labs and make an honest effort on all five. You can get each lab checked off as soon as you’re ready, so use the suggested dates to plan your work. <strong>All labs are due ' + dateLabel(sessions.at(-1).date) + ', ' + sessions.at(-1).date.slice(0, 4) + '.</strong></p>';
+const deadline = dateLabel(sessions.at(-1).date) + ', ' + sessions.at(-1).date.slice(0, 4);
+const policy = '<p>You’ll need to pass at least four labs and make an honest effort on all five. You can get each lab checked off as soon as you’re ready, so use the suggested dates to plan your work. <strong>All labs are due ' + deadline + '.</strong></p>';
 const logistics = `<dl class="details-list">
   <dt>Course</dt><dd>98-012</dd>
   <dt>Semester</dt><dd>${term}</dd>
@@ -101,7 +102,8 @@ function home() {
     '<h2>' + term + ' has ended</h2><p>Revisit the optional readings and experiments at your own pace.</p>';
   const active = sessions.filter(s => s.intro && next && s.date < next.date).at(-1);
 
-  return '<div class="welcome"><div><h1>Fun With Robots</h1>' + logistics +
+  return '<div class="welcome"><div><h1>Fun With Robots</h1>' +
+    '<p class="meeting-summary"><strong>' + term + '</strong><br>' + meeting + ' in ' + room + '</p>' +
     '<p>In this student-taught course at Carnegie Mellon, you’ll build and program a Romi robot from the ground up, even if you’ve never written a line of code.</p></div>' +
     '<img src="assets/collage.jpg" alt="Fun With Robots course projects and lab sessions"></div>' +
     '<section class="panel">' + current + (active ? '<p>You’re working on the ' + lab(active.intro) + ' lab.</p>' : '') + '</section>' +
@@ -114,7 +116,7 @@ function schedule() {
     date,
     holiday
   }))].sort((a, b) => a.date.localeCompare(b.date));
-  return '<h1>Schedule</h1>' + logistics + policy + '<p>Open a lecture title for optional readings and examples.</p>' +
+  return '<h1>' + term + ' schedule</h1><p>Choose a lecture for readings and demos. Checkoff targets are suggestions, with all labs due on <strong>' + deadline + '.</strong></p>' +
     events.map(s => '<section class="meeting ' + (s === next ? 'upcoming' : '') + '"><time datetime="' + s.date + '">' + dateLabel(s.date) + '</time><div>' +
       (s.holiday ? 'No class for ' + s.holiday : (s === next ? '<strong class="section-label">Next meeting</strong>' : '') +
         '<h2>' + lecture(s) + '</h2>' + milestone(s) + resources(s)) + '</div></section>').join('');
@@ -150,7 +152,7 @@ function labPage(name) {
     '<h2>Checkpoints</h2><ol>' + item.steps.map(x => '<li>' + x + '</li>').join('') + '</ol>' +
     '<h2>What to demonstrate</h2><p>' + item.check + '</p><p><strong>Stuck?</strong> ' + item.fix + '</p>' +
     '<h2>Optional challenge</h2><p>' + item.stretch + '</p><h2>Readings and experiments</h2>' +
-    related.map(s => actions([lecture(s), ...(s.demo ? [demo(s)] : [])])).join('') + policy;
+    related.map(s => actions([lecture(s), ...(s.demo ? [demo(s)] : [])])).join('');
 }
 
 function demoIndex() {
@@ -164,7 +166,8 @@ function demoIndex() {
 function render() {
   if (page === 'index') return home();
   if (page === 'schedule') return schedule();
-  if (page === 'labs') return '<h1>Labs</h1>' + policy + '<div class="cards">' + Object.entries(labs).map(([name, l], i) =>
+  if (page === 'labs') return '<h1>Labs</h1><p>Choose a lab for its checkpoints, demonstration guidelines and related readings. See ' +
+    link('about.html#checkoffs', 'lab checkoff requirements') + ' for grading and the final deadline.</p><div class="cards">' + Object.entries(labs).map(([name, l], i) =>
     '<article class="card"><span class="section-label">Lab ' + (i + 1) + '</span><h2>' + lab(name) + '</h2><p>' + l.goal + '</p></article>').join('') + '</div>';
   if (page === 'demos') return demoIndex();
   const s = sessions.find(s => page === 'demo' ? s.demo && s.demo === id : s.id === id);
@@ -181,7 +184,7 @@ function render() {
   return '<h1>Page unavailable</h1>' + pageLink(section);
 }
 if (page === 'about') {
-  document.querySelector('#policy').innerHTML = logistics + policy + '<p>If you need to miss class, let the instructors know ahead of time. You can have up to two unexcused absences.</p>';
+  document.querySelector('#policy').innerHTML = logistics + '<h2 id="checkoffs">Lab checkoffs</h2>' + policy + '<h2>Attendance</h2><p>If you need to miss class, let the instructors know ahead of time. You can have up to two unexcused absences.</p>';
 } else if (page !== 'arduino') {
   main.innerHTML = render();
   const topics = document.querySelector('#topics');
