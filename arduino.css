@@ -1,0 +1,43 @@
+.guide {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 2rem;
+  padding-block: 2rem 4rem;
+  overflow-wrap: anywhere;
+}
+.guide nav {
+  position: sticky;
+  top: 5rem;
+  align-self: start;
+  max-height: calc(100vh - 6rem);
+  overflow: auto;
+  background: var(--card-bg);
+  padding: 1rem;
+  border-radius: 12px;
+}
+.guide nav a { display: block; padding: .32rem 0; }
+.guide h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.6rem); }
+.guide h2 { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.guide [id] { scroll-margin-top: 5rem; }
+.guide li, .guide dd { margin-bottom: .6rem; }
+.guide dd { margin-left: 1rem; }
+.guide code { color: #b6dbff; }
+.guide pre, .guide .note { padding: 1rem; background: var(--card-bg); border-radius: 8px; }
+.guide .note { border-left: 4px solid var(--link); }
+.guide pre { white-space: pre-wrap; }
+.guide pre span { color: #ffca88; }
+.guide button {
+  display: block;
+  margin: .6rem 0 0 auto;
+  padding: .4rem .8rem;
+  background: var(--bg-0);
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  color: var(--text-0);
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .guide { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .guide nav { position: static; max-height: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 .75rem; }
+  .guide nav strong { grid-column: 1 / -1; }
+}

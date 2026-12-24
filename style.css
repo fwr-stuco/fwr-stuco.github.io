@@ -71,7 +71,7 @@ body {
 .hero h1 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 10px; }
 .hero p { margin: 0 auto; max-width: 800px; color: var(--text-1); }
 
-@media (min-width: 721px) {
+@media (min-width: 881px) {
   .nav-links { position: absolute; left: 50%; transform: translateX(-50%); }
   .nav-icons { margin-left: auto; }
 }
@@ -147,9 +147,8 @@ a { color: var(--link); }
 
 /* Responsive nav */
 .menu-button { display: none; }
-@media (max-width: 720px) {
+@media (max-width: 880px) {
   .menu-button { display: inline-flex; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-1); color: var(--text-0); cursor: pointer; }
-  .nav-links { display: none; }
   .nav-links { display: none; }
   .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; padding: 10px 20px; background: var(--bg-1); border-bottom: 1px solid var(--border); }
   .nav-links .mobile-icons { display: flex; gap: 12px; padding-top: 8px; margin-top: 8px; border-top: 1px solid var(--border); }
