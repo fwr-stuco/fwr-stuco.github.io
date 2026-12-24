@@ -123,11 +123,15 @@ function lecturePage(s) {
     index = sessions.indexOf(s);
   return pageLink('schedule') + ' / ' + dateLabel(s.date) + ' · ' + term +
     '<div class="reading"><details id="topics"><summary>All lectures</summary>' + sessions.map(lecture).join('') +
-    '</details><article><h1>' + s.title + '</h1><p class="eyebrow">Optional reading</p><p><strong>Goal</strong> · ' + r.goal + '</p>' + loop +
-    '<h2>' + r.heading + '</h2><p>' + r.text + '</p><p>' + r.example + '</p><p>' + r.detail + '</p>' +
+    '</details><article><h1>' + s.title + '</h1><p class="eyebrow">Optional reading</p><p class="lead">' + r.intro + '</p>' +
+    '<h2>What you’ll learn</h2><p>' + r.goal + '</p>' +
+    '<h2>' + r.heading + '</h2><p>' + r.text + '</p><p>' + r.example + '</p>' +
+    (s.id === 'intro' ? '<aside class="panel"><strong>How the feedback loop works</strong>' + loop +
+      '<p>Read the arrows from left to right. The environment is the scene around Romi, including the flashlight. Processing turns sensor readings into useful information, control chooses a response and actuators such as motors carry it out. The last arrow leads back to the scene, where Romi can check what changed and adjust its next move.</p></aside>' : '') +
+    '<p>' + r.detail + '</p>' +
     '<aside class="panel"><strong>Predict, observe, explain</strong><p>' + r.prompt + '</p></aside>' +
-    (s.demo ? experiment(s) + actions([demo(s), link('demo.html?id=' + s.demo + '#present', 'Presentation view')]) : '') +
-    '<h2>In the lab</h2>' + milestone(s) + actions([...s.labs.map(lab), api(r.api)]) +
+    (s.demo ? experiment(s) + actions([link('demo.html?id=' + s.demo, 'Open the guided experiment')]) : '') +
+    '<h2>In the lab</h2>' + milestone(s) + '<p>' + r.lab + '</p>' + actions([...s.labs.map(lab), api(r.api)]) +
     '<h2>Go further</h2><p>' + r.more + '</p><nav class="pager" aria-label="Adjacent lectures">' +
     (index ? '← ' + lecture(sessions[index - 1]) : '') + (sessions[index + 1] ? '<span>' + lecture(sessions[index + 1]) + ' →</span>' : '') + '</nav></article></div>';
 }
@@ -160,8 +164,14 @@ function render() {
   const s = sessions.find(s => page === 'demo' ? s.demo && s.demo === id : s.id === id);
   if (page === 'lecture' && s) return lecturePage(s);
   if (page === 'lab' && Object.hasOwn(labs, id)) return labPage(id);
-  if (page === 'demo' && s) return pageLink('demos') + '<h1>' + demos[id][1] + '</h1><div class="experiment"><div id="simulation"></div></div>' +
-    actions([lecture(s), ...s.labs.map(lab), link('demo.html?id=' + id + '#present', 'Presentation link')]);
+  if (page === 'demo' && s) {
+    const guide = demoGuides[id];
+    return pageLink('demos') + '<h1>' + demos[id][1] + '</h1><p class="lead">' + guide.intro + '</p>' +
+      '<div class="experiment"><div id="simulation"></div></div>' +
+      '<h2>Try it yourself</h2><p>' + guide.tryIt + '</p>' +
+      '<h2>Reading the results</h2><p>' + guide.explain + '</p>' +
+      '<h2>Related course material</h2>' + actions([lecture(s), ...s.labs.map(lab)]);
+  }
   return '<h1>Page unavailable</h1>' + pageLink(section);
 }
 if (page === 'about') {

@@ -196,14 +196,30 @@ summary { cursor: pointer; font-weight: bold; }
 .sliders { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: 1rem; }
 .sliders b { color: #ffda84; }
 .sliders input { width: 100%; display: block; accent-color: #ff9687; min-height: 32px; margin: 0; }
-.experiment canvas { width: 100%; display: block; background: var(--bg-0); border-radius: 10px; margin-block: 1rem; }
-.experiment output { display: block; min-height: 3em; }
+.experiment canvas { width: 100%; aspect-ratio: 720 / 340; height: auto; display: block; background: var(--bg-0); border-radius: 10px; margin-block: 1rem; }
+.experiment output {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: .6rem;
+  margin-bottom: 1rem;
+}
+.experiment output > span { padding: .75rem 1rem; background: var(--bg-0); border-radius: 8px; }
+.experiment output span span { display: block; color: var(--text-1); font-size: .9em; }
+.experiment output strong, .sliders b {
+  font-family: ui-monospace, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  color: #ffda84;
+}
+.experiment output strong { font-size: 1.15em; }
+.experiment [data-action="present"] { margin-left: auto; }
+.reading article > .lead, .hub .lead { font-size: 1.1rem; color: var(--text-0); }
+.reading article > p { line-height: 1.75; }
 .presenting header, .presenting footer, .presenting #topics, .presenting .skip,
 .presenting main > :not(.reading,.experiment), .presenting article > :not(.experiment) { display: none; }
 .presenting .reading { display: block; }
 .presenting main { max-width: 1250px; padding-block: 0; font-size: 1.25rem; }
 .presenting .experiment { margin: 0; }
-.presenting canvas { max-height: 55vh; object-fit: contain; }
+.presenting canvas { max-width: 105vh; margin-inline: auto; }
 @media (max-width: 879px) {
   .reading, .welcome { display: block; }
   #topics { position: static; max-height: none; }

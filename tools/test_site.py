@@ -47,7 +47,15 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright()
             p.set_viewport_size(dict(width=w, height=740))
             if p.evaluate("document.documentElement.scrollWidth") > w:
                 errors.append(("overflow", url, w))
+        if "lecture.html?" in url:
+            assert p.locator(".loop").count() == int(url.endswith("id=intro"))
+            assert p.get_by_role("heading", name="What you’ll learn").count() == 1
+            assert p.locator("article .lead").inner_text().strip()
         if "demo.html?" in url:
+            assert p.locator('[data-action="present"]').count() == 1
+            assert not p.locator('a[href$="#present"]').count()
+            assert p.locator("output strong").count() >= 2
+            assert p.get_by_role("heading", name="Reading the results").count() == 1
             if "drive" in url:
                 p.locator("[data-action=step]").click()
                 assert "0.1 s" in p.locator("output").inner_text()
@@ -106,4 +114,15 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright()
     p.keyboard.press("Escape")
     assert p.locator("header").is_visible()
     assert not errors, errors
+    retina = b.new_page(device_scale_factor=2, viewport={"width": 1280, "height": 900})
+    for demo in ("segmentation", "odometry", "drive", "pid"):
+        retina.goto(base + "demo.html?id=" + demo)
+        initial = retina.locator("output").inner_text()
+        for width in (1280, 390, 1024):
+            retina.set_viewport_size(dict(width=width, height=900))
+            retina.wait_for_function("""() => {
+                const canvas = document.querySelector('canvas');
+                return canvas.width === Math.max(720, Math.ceil(canvas.getBoundingClientRect().width * devicePixelRatio));
+            }""", timeout=3000)
+            assert retina.locator("output").inner_text() == initial
     server.shutdown()

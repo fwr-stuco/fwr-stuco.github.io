@@ -68,9 +68,10 @@ function mountDemo(root, id) {
     ctx.strokeStyle = color;
     ctx.stroke();
   };
+  let labelSize = 22;
   const label = (s, x, y, color = white) => {
     ctx.fillStyle = color;
-    ctx.font = '22px system-ui';
+    ctx.font = labelSize + 'px system-ui';
     ctx.fillText(s, x, y);
   };
   const dot = (x, y, r, color) => {
@@ -110,6 +111,20 @@ function mountDemo(root, id) {
     if (play) play.textContent = 'Play';
   }
 
+  // Keep the diagrams in logical coordinates and rasterize at display resolution.
+  function resize() {
+    const displayWidth = canvas.getBoundingClientRect().width;
+    labelSize = displayWidth < 450 ? 28 : 22;
+    const width = Math.max(720, Math.ceil(displayWidth * window.devicePixelRatio));
+    const height = Math.round(width * 340 / 720);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    ctx.setTransform(width / 720, 0, 0, height / 340, 0, 0);
+    draw();
+  }
+
   function draw() {
     const [a, b, c, d] = inputs.map(input => {
       input.previousElementSibling.textContent = input.value;
@@ -142,7 +157,7 @@ function mountDemo(root, id) {
         ctx.restore();
         label('Start', 16, 32, gold);
         label('Heading', 16, 62, red);
-        result = round(time) + ' s · x ' + round(pts.at(-1)[0]) + ' cm · y ' + round(pts.at(-1)[1]) + ' cm · heading ' + round(w * time * 180 / Math.PI) + '° from right. Wheel spacing 15 cm. View auto-scales.';
+        result = { Time: round(time) + ' s', 'X position': round(pts.at(-1)[0]) + ' cm', 'Y position': round(pts.at(-1)[1]) + ' cm', Heading: round(w * time * 180 / Math.PI) + '°' };
         break;
       }
       case 'divider': {
@@ -178,7 +193,7 @@ function mountDemo(root, id) {
         label(a + ' kΩ', 254, 94);
         label(b + ' kΩ', 254, 256);
         label(round(volts) + ' V → ADC', 390, 171, blue);
-        result = '5 × ' + b + ' / (' + a + ' + ' + b + ') = ' + round(volts) + ' V · ' + Math.round(1023 * volts / 5) + ' of 1023 counts.';
+        result = { 'Output voltage': round(volts) + ' V', 'ADC reading': Math.round(1023 * volts / 5) + ' of 1023', 'Voltage calculation': '5 × ' + b + ' / (' + a + ' + ' + b + ')' };
         break;
       }
       case 'gears': {
@@ -196,7 +211,7 @@ function mountDemo(root, id) {
         }
         label('Driver ↻', 110, 332, blue);
         label('Output ↺', 480, 332, gold);
-        result = round(b / a) + ' : 1 reduction · ' + round(120 * a / b) + ' rpm opposite the driver · ' + round(b / a) + '× input torque (ideal).';
+        result = { 'Gear ratio': round(b / a) + ' : 1', 'Output speed': round(120 * a / b) + ' rpm', 'Ideal torque': round(b / a) + '× input' };
         break;
       }
       case 'pwm': {
@@ -217,7 +232,7 @@ function mountDemo(root, id) {
           ], blue);
         }
         label('Time →   3 periods', 230, 310);
-        result = round(a * .05) + ' V average · ' + Math.max(0, a - b) + '% relative speed in a simplified linear model.';
+        result = { 'Average voltage': round(a * .05) + ' V', 'Relative speed': Math.max(0, a - b) + '%' };
         break;
       }
       case 'calibration': {
@@ -235,27 +250,32 @@ function mountDemo(root, id) {
           [700, 296 - a * .25]
         ], red);
         label('Sample →', 300, 332);
-        result = errors + ' of 60 misclassified · readings above ' + a + ' count as light. Vertical range 0–1023 counts.';
+        result = { Misclassified: errors + ' of 60', 'Light cutoff': '> ' + a + ' counts' };
         break;
       }
       case 'segmentation': {
         ctx.fillStyle = '#304866';
         ctx.fillRect(10, 14, 340, 270);
-        dot(100, 130, 61, '#df3923');
-        dot(244, 180, 64, '#be7967');
-        dot(243, 64, 33, '#fafafa');
-        const pixels = ctx.getImageData(10, 14, 340, 270);
-        let count = 0;
-        for (let i = 0; i < pixels.data.length; i += 4) {
-          const p = pixels.data,
-            hit = p[i] - Math.max(p[i + 1], p[i + 2]) > a;
-          if (hit) count++;
-          p[i] = p[i + 1] = p[i + 2] = hit ? 255 : 0;
+        ctx.fillStyle = '#000';
+        ctx.fillRect(370, 14, 340, 270);
+        // These circles don't overlap. Classify their uniform colors and use
+        // their exact area so zooming never changes the sample measurement.
+        const circles = [
+          [100, 130, 61, 223, 57, 35],
+          [244, 180, 64, 190, 121, 103],
+          [243, 64, 33, 250, 250, 250]
+        ];
+        let area = 0;
+        for (const [x, y, radius, r, g, b] of circles) {
+          dot(x, y, radius, 'rgb(' + [r, g, b].join(',') + ')');
+          if (r - Math.max(g, b) > a) {
+            dot(x + 360, y, radius, '#fff');
+            area += Math.PI * radius ** 2;
+          }
         }
-        ctx.putImageData(pixels, 370, 14);
         label('Sample', 100, 320);
         label('Mask', 512, 320);
-        result = round(count / 918) + '% selected · red − max(green, blue) > ' + a + ' in the built-in sample.';
+        result = { 'Selected area': round(area * 100 / (340 * 270)) + '%', 'Red dominance': '> ' + a + ' counts' };
         break;
       }
       case 'filters': {
@@ -278,7 +298,7 @@ function mountDemo(root, id) {
           const index = values.findIndex((v, i) => i >= 2 * a && v >= 60);
           return index < 0 ? 'beyond graph' : round(index / a - 2) + ' s';
         };
-        result = 'Step at 2 s · time to reach 60 counts · EMA ' + lag(ema) + ' · moving average ' + lag(avg) + '.';
+        result = { 'EMA lag': lag(ema), 'Moving average lag': lag(avg), 'Crossing level': '60 counts' };
         break;
       }
       case 'pid': {
@@ -305,7 +325,7 @@ function mountDemo(root, id) {
           ['Error', trial.map(y => -y), gold],
           ['P = 2 baseline', baseline, red]
         ], -limit, limit, 10);
-        result = 'Target 0 cm · final error ' + round(-trial.at(-1)) + ' cm · baseline ' + round(-baseline.at(-1)) + ' cm. Model includes drag, constant drift and a 4 cm bump.';
+        result = { Target: '0 cm', 'Final error': round(-trial.at(-1)) + ' cm', 'Baseline error': round(-baseline.at(-1)) + ' cm' };
         break;
       }
       case 'states': {
@@ -318,34 +338,46 @@ function mountDemo(root, id) {
         label('Clear → move from Waiting', 30, 202);
         label('Obstacle → stop', 30, 247);
         label('Restart → wait from Stopped', 30, 292);
-        result = transition + ' · active state ' + state;
+        result = { 'Active state': state, Transition: transition };
         break;
       }
       case 'odometry': {
-        const estimated = [
-          [50, 170]
-        ];
+        const estimated = [[0, 0]];
         let x = 0,
           y = 0;
         for (let i = 0; i < Math.round(10 * b); i++) {
           const angle = a * (i + .5) * .1 * Math.PI / 180;
           x += .1 * Math.cos(angle);
           y += .1 * Math.sin(angle);
-          estimated.push([50 + 60 * x, 170 - 18 * y]);
+          estimated.push([x, y]);
         }
-        path([
-          [50, 170],
-          [50 + 60 * b, 170]
-        ], gold, 7);
-        path(estimated, blue);
+        // Fit both paths with a single scale so distances stay comparable.
+        const left = Math.min(...estimated.map(point => point[0]));
+        const scale = Math.min(650 / (b - left), 250 / Math.max(.01, Math.abs(y)));
+        const origin = [35 - left * scale, 190 + y * scale / 2];
+        const project = ([u, v]) => [origin[0] + u * scale, origin[1] - v * scale];
+        const end = project([b, 0]);
+        path([origin, end], gold, 6);
+        path(estimated.map(project), blue);
+        dot(...end, 7, gold);
+        dot(...project([x, y]), 5, blue);
         label('True', 40, 30, gold);
         label('Estimated', 140, 30, blue);
-        result = 'Position error ' + round(Math.hypot(b - x, y)) + ' m · heading error ' + round(a * b) + '° · lateral and forward scales differ.';
+        result = { 'Position error': round(Math.hypot(b - x, y)) + ' m', 'Heading error': round(a * b) + '°' };
         break;
       }
     }
-    output.textContent = result;
-    canvas.setAttribute('aria-label', title + '. ' + result);
+    const metrics = Object.entries(result);
+    output.replaceChildren(...metrics.map(([name, value]) => {
+      const cell = document.createElement('span');
+      const key = document.createElement('span');
+      const number = document.createElement('strong');
+      key.textContent = name;
+      number.textContent = value;
+      cell.append(key, number);
+      return cell;
+    }));
+    canvas.setAttribute('aria-label', title + '. ' + metrics.map(pair => pair.join(' ')).join('. '));
   }
 
   function present(on) {
@@ -390,7 +422,9 @@ function mountDemo(root, id) {
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !e.defaultPrevented) present(false);
   });
-  draw();
+  resize();
+  new ResizeObserver(resize).observe(canvas);
+  window.addEventListener('resize', resize);
   window.addEventListener("hashchange", () => present(location.hash === "#present"));
   if (location.hash === '#present') present(true);
 }
