@@ -10,8 +10,8 @@ Plain HTML/CSS/JS site for the course 98-012 Fun with Robots.
   Stable IDs resolve through `lecture.html?id=feedback` and `lab.html?id=Control`.
 - Demo controls and drawing logic live in `simulators.js`. Use
   `demo.html?id=pid#present` for classroom view. Escape restores the page.
-- `script.js` renders the navigation, schedule, reading pages and search.
-  Serve over HTTP for Arduino search. No build step is required.
+- `script.js` renders the navigation, schedule and reading pages.
+  No build step is required.
 - Course Info remains at `about.html`. Semester archives are preserved on disk.
   Lecture slides, assignment PDFs and starter downloads are intentionally unlinked.
 
@@ -30,7 +30,7 @@ Or use VS Code Live Server / GoLive extensions.
 From the repository root, install Python Playwright and its Chromium browser
 (`python3 -m pip install playwright`, then `python3 -m playwright install chromium`).
 Run `python3 tools/test_site.py` to crawl routes, check internal links, verify
-semester boundaries and exercise the demos and search on a temporary local server.
+semester boundaries and check the footer layout and exercise the demos on a temporary local server.
 
 ## Arduino guide
 

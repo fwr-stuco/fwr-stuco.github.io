@@ -14,8 +14,9 @@
 }
 
 * { box-sizing: border-box; }
-html, body { min-height: 100%; }
 body {
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--bg-0);
   color: var(--text-0);
@@ -140,7 +141,7 @@ main { flex: 1; }
 .section-content strong { color: var(--accent-blue); font-weight: 600; }
 
 /* Footer */
-footer { border-top: 1px solid var(--border); padding: 22px 0; margin-top: 36px; color: var(--muted); background: var(--bg-1); }
+footer { border-top: 1px solid var(--border); padding: 22px 20px; text-align: center; margin-top: 36px; color: var(--muted); background: var(--bg-1); }
 
 /* Global links */
 a { color: var(--link); }
@@ -215,9 +216,4 @@ summary { cursor: pointer; font-weight: bold; }
   .brand .title { font-size: .95rem; }
   .hub .cards { grid-template-columns: minmax(0,1fr); grid-auto-rows: auto; }
 }
-dialog { color: var(--text-0); background: var(--bg-1); border: 1px solid var(--border); border-radius: 12px; width: min(92%, 36rem); max-height: 80vh; }
-dialog::backdrop { background: #000b; }
-dialog button { float: right; }
-dialog input { display: block; width: 100%; margin-top: 1.4rem; font: inherit; padding: .6rem; }
-dialog li { margin-block: .6rem; }
 .nav-links.open { max-height: calc(100dvh - 76px); overflow: auto; }

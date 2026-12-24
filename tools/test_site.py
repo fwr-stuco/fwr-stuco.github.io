@@ -83,14 +83,24 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright()
 
     p.goto(base + "schedule.html")
     assert p.locator(".meeting").count() == 15
-    for width in (320, 881, 1280):
-        p.set_viewport_size(dict(width=width, height=740))
-        if width < 881:
-            p.locator("#menu-button").click()
-        p.get_by_role("button", name="Search").click()
-        p.locator("dialog input").fill("setSpeeds")
-        p.locator('dialog a[href="arduino.html#motors"]').wait_for()
+    for page in ("index", "labs", "schedule"):
+        p.goto(base + page + ".html")
+        assert not p.locator("dialog, input[type=search]").count()
+        for width, height in ((320, 740), (881, 900), (1440, 1400)):
+            p.set_viewport_size(dict(width=width, height=height))
+            footer = p.locator("footer")
+            bottom = footer.evaluate("el => el.getBoundingClientRect().bottom")
+            assert abs(bottom - p.evaluate("document.documentElement.scrollHeight")) < 1
+            assert bottom >= height - 1
+            if width == 1440 and page != "schedule":
+                assert abs(bottom - height) < 1
+            assert footer.evaluate("el => parseFloat(getComputedStyle(el).paddingLeft) >= 16")
+        p.set_viewport_size(dict(width=320, height=740))
+        p.locator("#menu-button").click()
+        assert p.locator("#nav-links").is_visible()
+        assert "Search" not in p.locator("#nav-links").inner_text()
         p.keyboard.press("Escape")
+        assert not p.locator("#nav-links").is_visible()
     p.goto(base + "demo.html?id=pid#present")
     assert not p.locator("header").is_visible()
     p.keyboard.press("Escape")

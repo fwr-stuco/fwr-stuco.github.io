@@ -45,7 +45,7 @@ const dateLabel = date => new Date(date + 'T12:00:00Z').toLocaleDateString('en-U
   day: 'numeric',
   timeZone: 'UTC'
 });
-const policy = '<p>Pass any four of the five labs and make an honest effort on all five. Checkoffs are rolling. Suggested targets help you pace your work. <strong>All labs are due ' + dateLabel(sessions.at(-1).date) + ', ' + sessions.at(-1).date.slice(0, 4) + '.</strong></p>';
+const policy = '<p>You’ll need to pass at least four labs and make an honest effort on all five. You can get each lab checked off as soon as you’re ready, so use the suggested dates to plan your work. <strong>All labs are due ' + dateLabel(sessions.at(-1).date) + ', ' + sessions.at(-1).date.slice(0, 4) + '.</strong></p>';
 const logistics = '<p class="eyebrow">' + term + ' · 98-012</p><p>' + meeting + '</p>';
 const loop = '<div class="loop" aria-label="Robot feedback loop">' + ['Environment', 'Sensors', 'Processing', 'Control', 'Actuators', 'Environment'].map(x => '<span>' + x + '</span>').join(' → ') + '</div>';
 
@@ -96,11 +96,11 @@ function home() {
   const active = sessions.filter(s => s.intro && next && s.date < next.date).at(-1);
 
   return '<div class="welcome"><div><h1>Fun With Robots</h1>' + logistics +
-    '<p>Build, program and test a Romi robot in this student-taught introduction to robotics at Carnegie Mellon. No experience required.</p></div>' +
+    '<p>In this student-taught course at Carnegie Mellon, you’ll build and program a Romi robot from the ground up, even if you’ve never written a line of code.</p></div>' +
     '<img src="assets/collage.jpg" alt="Fun With Robots course projects and lab sessions"></div>' +
     '<section class="panel">' + current + (active ? '<p>Current lab · ' + lab(active.intro) + '</p>' : '') + '</section>' +
     actions(['schedule', 'labs', 'arduino', 'demos'].map(pageLink)) +
-    '<p>Bring your kit each week once you receive it. ' + pageLink('about') + ' covers attendance and checkoffs.</p>';
+    '<p>Once you get your robot kit, bring it to every class. You’ll find details on attendance and lab checkoffs in ' + pageLink('about') + '.</p>';
 }
 
 function schedule() {
@@ -165,7 +165,7 @@ function render() {
   return '<h1>Page unavailable</h1>' + pageLink(section);
 }
 if (page === 'about') {
-  document.querySelector('#policy').innerHTML = logistics + policy + '<p>At most two unexcused absences are allowed. Notify the instructors before class if you need to miss a meeting.</p>';
+  document.querySelector('#policy').innerHTML = logistics + policy + '<p>If you need to miss class, let the instructors know ahead of time. You can have up to two unexcused absences.</p>';
 } else if (page !== 'arduino') {
   main.innerHTML = render();
   const topics = document.querySelector('#topics');
@@ -174,69 +174,3 @@ if (page === 'about') {
   const simulation = document.querySelector('#simulation');
   if (simulation) mountDemo(simulation, page === 'demo' ? id : sessions.find(s => s.id === id).demo);
 }
-
-// Search the same public text that appears in the guides and readings.
-const searchButton = document.createElement('button');
-searchButton.textContent = 'Search';
-document.querySelector('#nav-links').append(searchButton);
-const dialog = document.createElement('dialog');
-dialog.setAttribute('aria-label', 'Search this course');
-dialog.innerHTML = '<form method="dialog"><button>Close</button></form><label>Search course materials<input autofocus type="search" placeholder="Try encoders or feedback"></label><p role="status"></p><ul></ul>';
-document.body.append(dialog);
-const query = dialog.querySelector('input');
-const entries = [];
-
-function indexEntry(title, url, body) {
-  entries.push({
-    title,
-    url,
-    text: (title + ' ' + JSON.stringify(body)).toLowerCase()
-  });
-}
-for (const s of sessions) {
-  indexEntry(s.title, 'lecture.html?id=' + s.id, [readings[s.id], s.milestone]);
-  if (s.demo) indexEntry('Demo · ' + demos[s.demo][1], 'demo.html?id=' + s.demo, demos[s.demo]);
-}
-for (const [name, item] of Object.entries(labs)) indexEntry('Lab · ' + name, 'lab.html?id=' + name, item);
-
-function results() {
-  const words = query.value.trim().toLowerCase().split(/\s+/);
-  const matches = words[0] ? entries.filter(e => words.every(w => e.text.includes(w))) : [];
-  dialog.querySelector('[role=status]').textContent = words[0] ? matches.length + ' results' : 'Find lectures, labs, demos and Arduino topics.';
-  dialog.querySelector('ul').innerHTML = matches.map(e => '<li>' + link(e.url, e.title) + '</li>').join('');
-}
-query.oninput = results;
-dialog.addEventListener('click', event => {
-  if (event.target.closest('a')) dialog.close();
-});
-let indexed = false;
-searchButton.onclick = async () => {
-  if (menu.getAttribute('aria-expanded') === 'true') menu.click();
-  dialog.showModal();
-  query.focus();
-  results();
-  if (indexed) return;
-  let doc = document;
-  if (page !== 'arduino') {
-    try {
-      const response = await fetch('arduino.html');
-      if (!response.ok) throw Error();
-      doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-    } catch {
-      dialog.querySelector('ul').insertAdjacentHTML('beforebegin', '<p>Arduino search unavailable. ' + link('arduino.html', 'Browse the guide') + '</p>');
-      return;
-    }
-  }
-  for (const h of doc.querySelectorAll('article :is(h1,h2,h3)[id]')) {
-    let body = '';
-    for (let el = h.nextElementSibling; el && !el.matches('h1[id],h2[id],h3[id]'); el = el.nextElementSibling) body += el.textContent;
-    indexEntry('Arduino · ' + h.textContent, 'arduino.html#' + h.id, body);
-  }
-  indexed = true;
-  results();
-};dialog.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    event.preventDefault();
-    dialog.close();
-  }
-});

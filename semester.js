@@ -13,7 +13,7 @@ const semester = {
     "id": "intro",
     "labs": [],
     "demo": "",
-    "milestone": "Meet Romi and tour Roboclub. Install Arduino before February 1."
+    "milestone": "We’ll meet Romi, the robot you’ll program this semester, and take a tour of Roboclub. Please install the Arduino IDE before our first lab on February 1."
   }, {
     "date": "2027-02-01",
     "title": "Arduino Programming & Robot Motion",
@@ -22,7 +22,7 @@ const semester = {
       "Square"
     ],
     "demo": "drive",
-    "milestone": "Verify setup, upload a sketch and test motion.",
+    "milestone": "Once your setup is working, you’ll upload your first sketch and get Romi moving.",
     "intro": "Square"
   }, {
     "date": "2027-02-08",
@@ -33,7 +33,7 @@ const semester = {
       "Photovore"
     ],
     "demo": "divider",
-    "milestone": "Square checkoff target and dance. Assemble the Photovore circuit.",
+    "milestone": "Aim to have your square ready for checkoff and the class dance before we start building the Photovore circuit.",
     "intro": "Photovore"
   }, {
     "date": "2027-02-15",
@@ -43,7 +43,7 @@ const semester = {
       "Photovore"
     ],
     "demo": "calibration",
-    "milestone": "Calibrate light sensors and test steering."
+    "milestone": "Calibrate both light sensors, then see how well Romi steers toward a light as you move it around."
   }, {
     "date": "2027-02-22",
     "title": "Feedback & Control Systems",
@@ -53,7 +53,7 @@ const semester = {
       "Control"
     ],
     "demo": "pid",
-    "milestone": "Photovore checkoff target. Calibrate the line sensors and try feedback.",
+    "milestone": "Try to get Photovore checked off today so you can start calibrating the line sensors and experimenting with feedback.",
     "intro": "Control"
   }, {
     "date": "2027-03-01",
@@ -63,7 +63,7 @@ const semester = {
       "Control"
     ],
     "demo": "filters",
-    "milestone": "Tune the controller on the track."
+    "milestone": "Take your controller to the track and see how each adjustment affects Romi’s turns."
   }, {
     "date": "2027-03-15",
     "title": "Computer Vision",
@@ -72,7 +72,7 @@ const semester = {
       "Control"
     ],
     "demo": "segmentation",
-    "milestone": "Practice race and early checkoffs."
+    "milestone": "We’ll run a practice race, and you can get Control checked off if you’re ready."
   }, {
     "date": "2027-03-22",
     "title": "Motors & Actuation",
@@ -82,7 +82,7 @@ const semester = {
       "Servo"
     ],
     "demo": "pwm",
-    "milestone": "Control race and checkoff target. Plan servo artwork.",
+    "milestone": "Aim to get Control checked off at today’s race. Afterward, we’ll start planning what to draw with the servo.",
     "intro": "Servo"
   }, {
     "date": "2027-03-29",
@@ -92,7 +92,7 @@ const semester = {
       "Servo"
     ],
     "demo": "gears",
-    "milestone": "Test the mechanism and refine your artwork."
+    "milestone": "Test how the pen moves and adjust the mechanism until the strokes match your design."
   }, {
     "date": "2027-04-05",
     "title": "Robot Autonomy & State Machines",
@@ -102,7 +102,7 @@ const semester = {
       "Pathfinder"
     ],
     "demo": "states",
-    "milestone": "Servo checkoff target. Break navigation into behaviors.",
+    "milestone": "Aim to get your artwork checked off today. We’ll then break the Pathfinder course down into behaviors you can test one at a time.",
     "intro": "Pathfinder"
   }, {
     "date": "2027-04-12",
@@ -112,7 +112,7 @@ const semester = {
       "Pathfinder"
     ],
     "demo": "odometry",
-    "milestone": "Test individual navigation behaviors."
+    "milestone": "Test each navigation behavior on its own before you put them together."
   }, {
     "date": "2027-04-19",
     "title": "Robot Integration & Testing",
@@ -121,7 +121,7 @@ const semester = {
       "Pathfinder"
     ],
     "demo": "",
-    "milestone": "Debug the full course and catch up on checkoffs."
+    "milestone": "Run the full course to spot problems that only show up when the behaviors interact. You’ll also have time to catch up on checkoffs."
   }, {
     "date": "2027-04-26",
     "title": "The Future of Robotics",
@@ -130,6 +130,6 @@ const semester = {
       "Pathfinder"
     ],
     "demo": "",
-    "milestone": "Final demonstrations and remaining checkoffs. All five labs due today."
+    "milestone": "We’ll wrap up with final demonstrations and any remaining checkoffs. All five labs are due today."
   }]
 };
