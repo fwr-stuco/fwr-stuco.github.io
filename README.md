@@ -2,11 +2,18 @@
 
 Plain HTML/CSS/JS site for the course 98-012 Fun with Robots.
 
-## Structure
-- Home: `index.html`
-- About: `about.html`
-- Schedule: `schedule.html`
-- Assets: `assets/`
+## Course pages
+
+- Change the term, Pittsburgh meeting times, holidays and sessions in `semester.js`.
+  Keep dates in ascending order. The last meeting sets the lab deadline.
+- Edit reusable lecture readings and lab checkpoints in `curriculum.js`.
+  Stable IDs resolve through `lecture.html?id=feedback` and `lab.html?id=Control`.
+- Demo controls and drawing logic live in `simulators.js`. Use
+  `demo.html?id=pid#present` for classroom view. Escape restores the page.
+- `script.js` renders the navigation, schedule, reading pages and search.
+  Serve over HTTP for Arduino search. No build step is required.
+- Course Info remains at `about.html`. Semester archives are preserved on disk.
+  Lecture slides, assignment PDFs and starter downloads are intentionally unlinked.
 
 ## Run Locally
 Use any static server. Example (Python):
@@ -17,6 +24,13 @@ python3 -m http.server 8000
 ```
 
 Or use VS Code Live Server / GoLive extensions.
+
+## Browser checks
+
+From the repository root, install Python Playwright and its Chromium browser
+(`python3 -m pip install playwright`, then `python3 -m playwright install chromium`).
+Run `python3 tools/test_site.py` to crawl routes, check internal links, verify
+semester boundaries and exercise the demos and search on a temporary local server.
 
 ## Arduino guide
 
@@ -43,5 +57,5 @@ done
 ```
 
 Before publishing, verify IDE setup, save/reopen and USB upload on Windows,
-macOS and Wean 5202 machines. Check that lab backups survive logout. Confirm
+macOS and Baker 140A machines. Check that lab backups survive logout. Confirm
 kit wiring, display, servo travel and each diagnostic on a secured Romi.
