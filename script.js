@@ -6,6 +6,7 @@ const {
   sessions,
   term,
   meeting,
+  room,
   breaks,
   zone,
   endTime
@@ -28,7 +29,7 @@ const pageLink = key => link(key + '.html', nav[key], key === section);
 const lecture = s => link('lecture.html?id=' + s.id, s.title, page === 'lecture' && id === s.id);
 const lab = name => link('lab.html?id=' + name, name);
 const demo = s => link('demo.html?id=' + s.demo, demos[s.demo][1]);
-const api = key => link('arduino.html#' + key, 'Arduino · ' + ({
+const api = key => link('arduino.html#' + key, 'Arduino guide for ' + ({
   start: 'Quick start',
   motors: 'Motors',
   serial: 'Serial tools',
@@ -46,7 +47,12 @@ const dateLabel = date => new Date(date + 'T12:00:00Z').toLocaleDateString('en-U
   timeZone: 'UTC'
 });
 const policy = '<p>You’ll need to pass at least four labs and make an honest effort on all five. You can get each lab checked off as soon as you’re ready, so use the suggested dates to plan your work. <strong>All labs are due ' + dateLabel(sessions.at(-1).date) + ', ' + sessions.at(-1).date.slice(0, 4) + '.</strong></p>';
-const logistics = '<p class="eyebrow">' + term + ' · 98-012</p><p>' + meeting + '</p>';
+const logistics = `<dl class="details-list">
+  <dt>Course</dt><dd>98-012</dd>
+  <dt>Semester</dt><dd>${term}</dd>
+  <dt>Class time</dt><dd>${meeting}</dd>
+  <dt>Location</dt><dd>${room}</dd>
+</dl>`;
 const loop = '<div class="loop" aria-label="Robot feedback loop">' + ['Environment', 'Sensors', 'Processing', 'Control', 'Actuators', 'Environment'].map(x => '<span>' + x + '</span>').join(' → ') + '</div>';
 
 function upcoming(now) {
@@ -83,7 +89,7 @@ document.addEventListener('keydown', event => {
 });
 
 function milestone(s) {
-  return '<p>' + (s.intro ? '<strong>Start ' + s.intro + ' · </strong>' : '') + s.milestone + '</p>';
+  return '<p>' + (s.intro ? '<strong class="section-label">Starting the ' + s.intro + ' lab</strong>' : '') + s.milestone + '</p>';
 }
 
 function resources(s) {
@@ -91,14 +97,14 @@ function resources(s) {
 }
 
 function home() {
-  const current = next ? '<p class="eyebrow">Next meeting · ' + dateLabel(next.date) + '</p><h2>' + lecture(next) + '</h2>' + milestone(next) + resources(next) :
+  const current = next ? '<p class="section-label">Next meeting on ' + dateLabel(next.date) + '</p><h2>' + lecture(next) + '</h2>' + milestone(next) + resources(next) :
     '<h2>' + term + ' has ended</h2><p>Revisit the optional readings and experiments at your own pace.</p>';
   const active = sessions.filter(s => s.intro && next && s.date < next.date).at(-1);
 
   return '<div class="welcome"><div><h1>Fun With Robots</h1>' + logistics +
     '<p>In this student-taught course at Carnegie Mellon, you’ll build and program a Romi robot from the ground up, even if you’ve never written a line of code.</p></div>' +
     '<img src="assets/collage.jpg" alt="Fun With Robots course projects and lab sessions"></div>' +
-    '<section class="panel">' + current + (active ? '<p>Current lab · ' + lab(active.intro) + '</p>' : '') + '</section>' +
+    '<section class="panel">' + current + (active ? '<p>You’re working on the ' + lab(active.intro) + ' lab.</p>' : '') + '</section>' +
     actions(['schedule', 'labs', 'arduino', 'demos'].map(pageLink)) +
     '<p>Once you get your robot kit, bring it to every class. You’ll find details on attendance and lab checkoffs in ' + pageLink('about') + '.</p>';
 }
@@ -110,7 +116,7 @@ function schedule() {
   }))].sort((a, b) => a.date.localeCompare(b.date));
   return '<h1>Schedule</h1>' + logistics + policy + '<p>Open a lecture title for optional readings and examples.</p>' +
     events.map(s => '<section class="meeting ' + (s === next ? 'upcoming' : '') + '"><time datetime="' + s.date + '">' + dateLabel(s.date) + '</time><div>' +
-      (s.holiday ? 'No class · ' + s.holiday : (s === next ? '<strong class="eyebrow">Next meeting</strong>' : '') +
+      (s.holiday ? 'No class for ' + s.holiday : (s === next ? '<strong class="section-label">Next meeting</strong>' : '') +
         '<h2>' + lecture(s) + '</h2>' + milestone(s) + resources(s)) + '</div></section>').join('');
 }
 
@@ -121,9 +127,9 @@ function experiment(s) {
 function lecturePage(s) {
   const r = readings[s.id],
     index = sessions.indexOf(s);
-  return pageLink('schedule') + ' / ' + dateLabel(s.date) + ' · ' + term +
+  return pageLink('schedule') + ' / ' + dateLabel(s.date) + ', ' + s.date.slice(0, 4) +
     '<div class="reading"><details id="topics"><summary>All lectures</summary>' + sessions.map(lecture).join('') +
-    '</details><article><h1>' + s.title + '</h1><p class="eyebrow">Optional reading</p><p class="lead">' + r.intro + '</p>' +
+    '</details><article><h1>' + s.title + '</h1><p class="section-label">Optional reading</p><p class="lead">' + r.intro + '</p>' +
     '<h2>What you’ll learn</h2><p>' + r.goal + '</p>' +
     '<h2>' + r.heading + '</h2><p>' + r.text + '</p><p>' + r.example + '</p>' +
     (s.id === 'intro' ? '<aside class="panel"><strong>How the feedback loop works</strong>' + loop +
@@ -143,7 +149,7 @@ function labPage(name) {
     '<h2>Before you begin</h2><p>' + item.kit + '</p>' + actions([link('arduino.html#new-lab', 'Starting a lab'), api(item.api)]) +
     '<h2>Checkpoints</h2><ol>' + item.steps.map(x => '<li>' + x + '</li>').join('') + '</ol>' +
     '<h2>What to demonstrate</h2><p>' + item.check + '</p><p><strong>Stuck?</strong> ' + item.fix + '</p>' +
-    '<p><strong>Optional challenge</strong> · ' + item.stretch + '</p><h2>Readings and experiments</h2>' +
+    '<h2>Optional challenge</h2><p>' + item.stretch + '</p><h2>Readings and experiments</h2>' +
     related.map(s => actions([lecture(s), ...(s.demo ? [demo(s)] : [])])).join('') + policy;
 }
 
@@ -159,7 +165,7 @@ function render() {
   if (page === 'index') return home();
   if (page === 'schedule') return schedule();
   if (page === 'labs') return '<h1>Labs</h1>' + policy + '<div class="cards">' + Object.entries(labs).map(([name, l], i) =>
-    '<article class="card"><span class="eyebrow">Lab 0' + (i + 1) + '</span><h2>' + lab(name) + '</h2><p>' + l.goal + '</p></article>').join('') + '</div>';
+    '<article class="card"><span class="section-label">Lab ' + (i + 1) + '</span><h2>' + lab(name) + '</h2><p>' + l.goal + '</p></article>').join('') + '</div>';
   if (page === 'demos') return demoIndex();
   const s = sessions.find(s => page === 'demo' ? s.demo && s.demo === id : s.id === id);
   if (page === 'lecture' && s) return lecturePage(s);

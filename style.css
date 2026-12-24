@@ -172,7 +172,22 @@ a { color: var(--link); }
 .hub p, .hub li { max-width: 74ch; color: var(--text-1); }
 .hub li { margin-block: .6em; }
 .hub strong { color: var(--text-0); }
-.hub .eyebrow, .eyebrow { color: #ffb0a5; letter-spacing: .08em; font-size: .85rem; font-weight: 700; text-transform: uppercase; }
+.details-list {
+  display: grid;
+  grid-template-columns: fit-content(38%) minmax(0, 1fr);
+  gap: .3rem 1.25rem;
+  align-items: baseline;
+}
+.details-list dt, .hub .section-label {
+  display: block;
+  color: var(--text-1);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.details-list dd { margin: 0; }
+@media (max-width: 420px) {
+  .details-list { gap: .35rem .75rem; }
+}
 .welcome { display: grid; grid-template-columns: 1fr 40%; align-items: center; gap: 2rem; }
 .welcome img { width: 100%; border-radius: 16px; }
 .panel, .experiment, #topics { padding: 1.2rem; margin-block: 1.5rem; border-radius: 14px; background: var(--card-bg); }

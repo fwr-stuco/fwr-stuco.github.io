@@ -1,6 +1,7 @@
 const semester = {
   term: 'Spring 2027',
-  meeting: 'Mondays · 7:00–8:50 PM · Baker 140A',
+  meeting: 'Mondays, 7:00–8:50 PM',
+  room: 'Baker 140A',
   zone: 'America/New_York',
   endTime: '20:50',
   breaks: {
