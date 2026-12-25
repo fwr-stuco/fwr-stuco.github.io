@@ -359,14 +359,13 @@ summary { cursor: pointer; font-weight: bold; }
 .nav-links.open { max-height: calc(100dvh - 76px); overflow: auto; }
 
 /* Course overview */
-.course-intro-heading { text-align: center; margin-bottom: 2rem; }
-.course-intro-heading p { margin: .75rem auto; }
+.course-intro-heading p { margin: .75rem 0; }
 [data-page="about"] .hub { max-width: 920px; }
 [data-page="about"] .hub section > :is(p, ul, ol) { max-width: none; }
 [data-page="about"] .hub section + section { margin-top: 2rem; }
 .lab-overview li::marker { color: #b8daff; font-weight: 600; }
 .lab-overview a { font-weight: 600; }
-.course-details { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.course-details { margin-block: 1.25rem 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
 .course-details .details-list { margin: 0; max-width: none; }
 @media (max-width: 760px) {
   .course-details { grid-template-columns: 1fr; }
