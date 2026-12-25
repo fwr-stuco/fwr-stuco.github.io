@@ -47,12 +47,6 @@ const dateLabel = date => new Date(date + 'T12:00:00Z').toLocaleDateString('en-U
   timeZone: 'UTC'
 });
 const deadline = dateLabel(sessions.at(-1).date) + ', ' + sessions.at(-1).date.slice(0, 4);
-const logistics = `<dl class="details-list">
-  <dt>Course</dt><dd>98-012</dd>
-  <dt>Semester</dt><dd>${term}</dd>
-  <dt>Class time</dt><dd>${meeting}</dd>
-  <dt>Location</dt><dd>${room}</dd>
-</dl>`;
 const loop = '<div class="loop" aria-label="Robot feedback loop">' + ['Environment', 'Sensors', 'Processing', 'Control', 'Actuators', 'Environment'].map(x => '<span>' + x + '</span>').join(' → ') + '</div>';
 
 function upcoming(now) {
@@ -229,7 +223,9 @@ function render() {
   return '<h1>Page unavailable</h1>' + pageLink(section);
 }
 if (page === 'about') {
-  document.querySelector('#logistics').innerHTML = logistics;
+  document.querySelector('#course-term').textContent = term;
+  document.querySelector('#course-time').textContent = meeting;
+  document.querySelector('#course-room').textContent = room;
   document.querySelector('#lab-deadline').textContent = deadline;
 } else if (page !== 'arduino') {
   main.innerHTML = render();

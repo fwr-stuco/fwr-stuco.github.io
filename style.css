@@ -189,7 +189,7 @@ a { color: var(--link); }
 .details-list {
   display: grid;
   grid-template-columns: fit-content(38%) minmax(0, 1fr);
-  max-width: 36rem;
+  margin-block: 1.25rem 2rem;
   padding: .35rem 1rem;
   background: var(--card-bg);
   border: 1px solid #35445b;
@@ -207,6 +207,12 @@ a { color: var(--link); }
 .details-list dd { padding-left: 1.5rem; }
 .details-list dt:not(:first-of-type), .details-list dd:not(:first-of-type) {
   border-top: 1px solid #35445b;
+}
+@media (min-width: 880px) {
+  .details-list { grid-template-columns: max-content 1.5fr max-content 1fr; }
+  .details-list dt:nth-of-type(2), .details-list dd:nth-of-type(2) { border-top: 0; }
+  .details-list dt:nth-of-type(even) { padding-left: 1.5rem; border-left: 1px solid #35445b; }
+  .details-list dd:nth-of-type(odd) { padding-right: 1rem; }
 }
 .hub .section-label {
   display: block;
@@ -365,8 +371,3 @@ summary { cursor: pointer; font-weight: bold; }
 [data-page="about"] .hub section + section { margin-top: 2rem; }
 .lab-overview li::marker { color: #b8daff; font-weight: 600; }
 .lab-overview a { font-weight: 600; }
-.course-details { margin-block: 1.25rem 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
-.course-details .details-list { margin: 0; max-width: none; }
-@media (max-width: 760px) {
-  .course-details { grid-template-columns: 1fr; }
-}
