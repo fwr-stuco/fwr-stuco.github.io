@@ -104,7 +104,7 @@ function home() {
 
   return '<div class="welcome"><div><h1>Fun With Robots</h1>' +
     '<p class="meeting-summary"><strong>' + term + '</strong><br>' + meeting + ' in ' + room + '</p>' +
-    '<p>In this student-taught course at Carnegie Mellon, you’ll build and program a Romi robot from the ground up, even if you’ve never written a line of code.</p></div>' +
+    '<p>Build and program a Romi robot in this student-taught course at Carnegie Mellon. No coding experience required.</p></div>' +
     '<img src="assets/collage.jpg" alt="Fun With Robots course projects and lab sessions"></div>' +
     '<section class="panel">' + current + (active ? '<p>You’re working on the ' + lab(active.intro) + ' lab.</p>' : '') + '</section>' +
     `<section class="cards home-resources" aria-label="Student resources">
