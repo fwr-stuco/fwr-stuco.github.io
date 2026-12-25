@@ -206,18 +206,31 @@ a { color: var(--link); }
   .details-list { padding: .3rem .8rem; }
   .details-list dd { padding-left: .75rem; }
 }
-.welcome { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.5rem; }
-.welcome h1 { margin: 0; font-size: clamp(2rem, 4.5vw, 2.85rem); }
+.welcome {
+  display: grid;
+  grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 1.75rem;
+  margin-bottom: 2rem;
+}
+.welcome h1 { margin: 0; font-size: clamp(2rem, 4vw, 2.5rem); }
 .welcome .meeting-summary { margin: .75rem 0; }
 .welcome .meeting-summary strong { color: #b8daff; }
-.welcome p:last-child { margin-bottom: 0; }
+.welcome .course-intro { margin: 0; }
+.welcome img {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
 .home-resources h2 { font-size: 1.2rem; }
 .home-resources .actions { margin-top: auto; padding-top: .5rem; }
 .home-resources .actions a { font-size: .94rem; padding-inline: .5rem; }
 @media (min-width: 561px) and (max-width: 879px) {
   .home-resources { grid-template-columns: 1fr; grid-auto-rows: auto; }
 }
-.welcome img { width: 100%; border-radius: var(--radius); }
 .panel, .experiment, #topics { padding: 1rem; margin-block: 1rem; border-radius: var(--radius); background: var(--card-bg); }
 .panel { border-left: 4px solid var(--link); }
 .panel h2, .experiment h2, .card h2, .meeting h2 { margin: 0; }
@@ -293,9 +306,10 @@ summary { cursor: pointer; font-weight: bold; }
 .presenting .experiment { margin: 0; }
 .presenting canvas { max-width: 105vh; margin-inline: auto; }
 @media (max-width: 879px) {
-  .reading, .welcome { display: block; }
+  .reading { display: block; }
+  .welcome { grid-template-columns: 1fr; grid-template-rows: auto; margin-bottom: 1.5rem; }
   #topics { position: static; max-height: none; }
-  .welcome img { margin-top: 1rem; max-height: 300px; object-fit: cover; }
+  .welcome img { grid-column: 1; grid-row: 2; height: auto; margin-top: 1rem; }
 }
 @media (pointer: coarse) {
   .actions a, button, .nav-links a { min-height: 44px; padding-block: .5rem; }

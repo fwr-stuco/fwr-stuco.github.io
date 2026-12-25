@@ -102,9 +102,9 @@ function home() {
     '<h2>' + term + ' has ended</h2><p>Revisit the optional readings and experiments at your own pace.</p>';
   const active = sessions.filter(s => s.intro && next && s.date < next.date).at(-1);
 
-  return '<div class="welcome"><div><h1>Fun With Robots</h1>' +
+  return '<div class="welcome"><h1>Fun With Robots</h1>' +
     '<p class="meeting-summary"><strong>' + term + '</strong><br>' + meeting + ' in ' + room + '</p>' +
-    '<p>Fun With Robots is a hands-on introduction to robotics taught by Carnegie Mellon students. You’ll learn how robots sense their surroundings, make decisions and move by building and programming a Romi robot. Over five labs, you’ll teach it to follow light, draw with a pen and navigate an obstacle course. No prior programming or robotics experience is required.</p></div>' +
+    '<p class="course-intro">Fun With Robots is a hands-on introduction to robotics taught by Carnegie Mellon students. You’ll learn how robots sense their surroundings, make decisions and move by building and programming a Romi robot. Over five labs, you’ll teach it to follow light, draw with a pen and navigate an obstacle course. No prior programming or robotics experience is required.</p>' +
     '<img src="assets/collage.jpg" alt="Fun With Robots course projects and lab sessions"></div>' +
     '<section class="panel">' + current + (active ? '<p>You’re working on the ' + lab(active.intro) + ' lab.</p>' : '') + '</section>' +
     `<section class="cards home-resources" aria-label="Student resources">
