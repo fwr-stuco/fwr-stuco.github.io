@@ -17,47 +17,76 @@
   <header class="site-header"></header>
   <noscript>Enable JavaScript for course navigation and simulations.</noscript>
   <main id="content" class="container hub">
-    <h1>Course Info</h1>
-    <div id="policy"></div>
-    <section class="section">
-      <h2>Course staff</h2>
-      <dl class="details-list">
-        <dt>Instructors</dt><dd>Matthew Kibarian and Nick Yaeger</dd>
-        <dt>Teaching assistant</dt><dd>Mithun Roy</dd>
-      </dl>
-      <h2>What to expect</h2>
-      <p>Each Monday starts with a short demonstration, a discussion and a hands-on exercise. Most weeks, supervised lab time runs from 7:45 to 8:45 PM, followed by cleanup. Continuation weeks leave more time for testing and checkoffs.</p>
-      <p>The readings and browser demos are optional. No previous programming, electronics or robotics experience is required.</p>
-      <p>There is a $10 lab fee. If your financial situation makes this fee an obstacle to your participation in the
-        class, please talk to the instructors.</p>
+    <div class="course-intro-heading">
+      <h1>About the Course</h1>
+      <p class="lead">Fun With Robots is a hands-on introduction to robotics taught by Carnegie Mellon students. You’ll build and program a Romi robot over five labs, starting with your first few lines of code and working up to autonomous navigation.</p>
+      <p>No prior experience with programming, electronics or robotics is required.</p>
+    </div>
+
+    <section>
+      <h2>What you’ll do in class</h2>
+      <p>How does a robot know when to turn? You’ll explore that question first by timing how long Romi’s wheels spin, then by giving it sensors so it can respond to what’s around it. Along the way, you’ll write Arduino programs, wire a circuit on a breadboard and build a mechanism that lets your robot draw.</p>
+      <p>Most Mondays start with a demonstration and a short lesson on the idea behind that week’s lab. You’ll make a prediction, try an experiment and spend most of the evening working on your robot with help from the teaching team. We usually set aside 7:45 to 8:45 PM for lab work, followed by cleanup.</p>
+      <p>The <a href="schedule.html">schedule</a> includes optional readings for each lecture. You can also try the <a href="demos.html">interactive demos</a> in your browser, even when you don’t have your robot handy.</p>
     </section>
 
-    <section class="section">
-      <h2>Objectives</h2>
+    <section>
+      <h2>Learning objectives</h2>
+      <p>You’ll practice these skills throughout the semester.</p>
       <ul>
-        <li>Formulate an Arduino program that controls their robot in response to inputs when given a simple task.</li>
-        <li>Construct a circuit to connect a resistive sensor to a robot, and explain why a sensor circuit allows
-          their robot to read a sensor.</li>
-        <li>Utilize existing parts to create an assembly that completes a given task.</li>
-        <li>Explain the purpose of each aspect of a PID control and write a basic PID control algorithm so the robot
-          can complete a task effectively and efficiently.</li>
-        <li>Combine aspects of programming, sensing, control, and actuation to create a robot that autonomously
-          completes a complex task.</li>
-        <li>Describe different areas of robotics and how they are used to create functional robots.</li>
+        <li>Write an Arduino program that changes how a robot moves in response to sensor readings.</li>
+        <li>Build a light sensor circuit and explain how a change in brightness becomes a number in your program.</li>
+        <li>Choose and assemble mechanical parts to produce a particular movement, such as a pen stroke.</li>
+        <li>Explain what the proportional, integral and derivative terms in a PID controller do and tune a controller to follow a line.</li>
+        <li>Combine sensing, decision-making and motor control to navigate an obstacle course, then use test runs to diagnose problems.</li>
+        <li>Compare how robots in different settings use sensors and decide when to act on their own.</li>
       </ul>
     </section>
 
-    <section class="section">
-      <h2>What to bring</h2>
-      <p>Bring your course robot kit and parts to each meeting. If you have a laptop, follow the <a href="arduino.html">Arduino guide</a> before the first lab. Classroom computer availability is still being confirmed.</p>
+    <section>
+      <h2>Materials and setup</h2>
+      <p>We provide a Romi kit, starter code and a box for your robot and parts. You’ll keep the kit between meetings so you can work on it outside class. Bring the box and its contents back each week.</p>
+      <p>If you’re using your own laptop, follow the <a href="arduino.html#start">Arduino setup guide</a> before the first lab. We’re still confirming whether classroom computers will be available, so please contact the instructors if you’ll need one.</p>
+      <p>There’s a <strong>$10 lab fee</strong>. If the fee would make it difficult for you to participate, please speak with the instructors.</p>
+    </section>
+
+    <section>
+      <h2>The five labs</h2>
+      <p>You’ll use the same robot throughout the semester. Each lab builds on something you’ve already tried, from controlling a single turn to deciding when and where to turn on an unfamiliar course.</p>
+      <ol class="lab-overview">
+        <li><a href="lab.html?id=Square">Square</a> — Program Romi to drive in a square. Compare its finishing position with its starting point to see how small timing errors add up.</li>
+        <li><a href="lab.html?id=Photovore">Photovore</a> — Wire and calibrate two light sensors, then use the difference between their readings to steer toward a light source.</li>
+        <li><a href="lab.html?id=Control">Control</a> — Help Romi follow a black line around a track. Tune how it corrects its steering so it can take turns without losing the line.</li>
+        <li><a href="lab.html?id=Servo">Servo</a> — Build a pen mechanism and program a servo motor to create a drawing. Experiment with how the pen’s position changes each stroke.</li>
+        <li><a href="lab.html?id=Pathfinder">Pathfinder</a> — Bring the earlier skills together as Romi senses obstacles, chooses its next move and navigates a course on its own.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 id="checkoffs">Lab checkoffs</h2>
+      <p>A checkoff is a chance to show the teaching team what your robot can do and explain how your design works. Each <a href="labs.html">lab guide</a> lists the checkpoints to work through and what to demonstrate.</p>
+      <p>To pass the course, you’ll need to <strong>pass any four of the five labs</strong> and make an honest effort on all five. You can ask for a checkoff as soon as you’re ready. The suggested dates on the schedule are there to help you pace your work.</p>
+      <p><strong>All five labs are due <span id="lab-deadline">at the final class meeting</span>.</strong></p>
+    </section>
+
+    <section>
+      <h2>Class meetings and staff</h2>
+      <div class="course-details">
+        <div id="logistics"></div>
+        <dl class="details-list">
+          <dt>Instructors</dt><dd>Matthew Kibarian and Nick Yaeger</dd>
+          <dt>Teaching assistant</dt><dd>Mithun Roy</dd>
+        </dl>
+      </div>
+      <h3>Attendance</h3>
+      <p>Plan to attend each meeting and take part in the lab. If you need to miss class, let the instructors know ahead of time. You can have up to two unexcused absences.</p>
       <p class="actions"><a href="https://discord.gg/e2RsFzUMMG">Course Discord</a> <a href="https://github.com/fwr-stuco">GitHub</a> <a href="https://roboclub.org/">Roboclub</a></p>
     </section>
-    <section class="section">
+
+    <section>
       <h2>History</h2>
-      <p>FWR is the longest continuous running student-taught course at Carnegie Mellon University,
-        having been offered for over 20 years. Over the years, it has evolved with new labs, hardware,
-        and tooling while keeping a beginner-friendly approach. See the original paper behind this course
-        <a href="https://ieeexplore.ieee.org/document/1641739">here</a> (you do need to login).</p>
+      <p>Carnegie Mellon students have taught Fun With Robots for more than 20 years. The robots, software and lab projects have changed over time, but the course still gives beginners a chance to learn robotics by building something they can test themselves.</p>
+      <p>For a look at the course’s early years, read the <a href="https://ieeexplore.ieee.org/document/1641739">original paper about Fun With Robots</a>. You may need to sign in to access it.</p>
     </section>
 
     <details class="collapsible-section">

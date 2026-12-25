@@ -47,7 +47,6 @@ const dateLabel = date => new Date(date + 'T12:00:00Z').toLocaleDateString('en-U
   timeZone: 'UTC'
 });
 const deadline = dateLabel(sessions.at(-1).date) + ', ' + sessions.at(-1).date.slice(0, 4);
-const policy = '<p>You’ll need to pass at least four labs and make an honest effort on all five. You can get each lab checked off as soon as you’re ready, so use the suggested dates to plan your work. <strong>All labs are due ' + deadline + '.</strong></p>';
 const logistics = `<dl class="details-list">
   <dt>Course</dt><dd>98-012</dd>
   <dt>Semester</dt><dd>${term}</dd>
@@ -230,7 +229,8 @@ function render() {
   return '<h1>Page unavailable</h1>' + pageLink(section);
 }
 if (page === 'about') {
-  document.querySelector('#policy').innerHTML = logistics + '<h2 id="checkoffs">Lab checkoffs</h2>' + policy + '<h2>Attendance</h2><p>If you need to miss class, let the instructors know ahead of time. You can have up to two unexcused absences.</p>';
+  document.querySelector('#logistics').innerHTML = logistics;
+  document.querySelector('#lab-deadline').textContent = deadline;
 } else if (page !== 'arduino') {
   main.innerHTML = render();
   const topics = document.querySelector('#topics');
