@@ -229,51 +229,61 @@ const labs = {
 // Standalone experiments give students a starting point even without the reading.
 const demoGuides = {
   drive: {
+    summary: "Set the speed of each wheel and watch Romi trace a path. Try making a wide turn, then see if you can get the robot to spin in place without moving its center.",
     intro: "Romi steers by changing the speeds of its two wheels. The blue line traces the point halfway between them, and the red arrow shows which way the robot faces. It starts at the yellow dot facing right, with the wheels 15 cm apart in this model.",
     tryIt: "Set both wheels to 10 cm/s and press Play. Keep the right wheel at 10 while you lower the left to 5, then 0, then −10. Step through the last run slowly and watch the heading even if the position stays the same.",
     explain: "The average wheel speed determines how fast the midpoint moves, while the difference determines how quickly Romi turns. Positive headings turn counterclockwise from the right. The view zooms to fit the path, so use the X and Y readings to compare distances across runs."
   },
   divider: {
+    summary: "Change the resistance of a light sensor to simulate a brighter or dimmer room. Follow the change from the voltage at the wire to the number your Arduino sketch reads.",
     intro: "Romi reads light by measuring a voltage. Here a light-sensitive resistor connects the measurement point to 5 V, and a fixed resistor connects it to ground. The blue wire carries the voltage at their junction to the analog-to-digital converter (ADC).",
     tryIt: "Start with both resistors at 10 kΩ. Move the upper resistance down to 5 kΩ to model brighter light, then up to 20 kΩ for a dimmer room. Which setting pushes the reading above 600 counts?",
     explain: "The lower resistor’s share of the total resistance determines its share of the supply voltage. Equal resistances put the junction at 2.5 V, about halfway through the 10-bit range. Try doubling both resistances together to see why their ratio matters."
   },
   calibration: {
+    summary: "Choose a cutoff that separates sensor readings taken in shade from those taken in bright light. As you add noise, watch which readings cross the cutoff and how many the robot gets wrong.",
     intro: "Each dot represents one sensor reading, with values rising from 0 to 1023 counts. We know the first 30 came from shade and the last 30 from bright light. The challenge is to distinguish the two groups using only their heights.",
     tryIt: "Slide the red line until it separates the groups, then gradually increase the noise. See how few mistakes you can make at ±250 counts. The noise pattern stays fixed while you move the threshold, so you can compare decisions on the same samples.",
     explain: "A blue dot above the line counts as a false light reading. A yellow dot on or below it counts as missed light. When the ranges overlap, moving the threshold trades one kind of mistake for the other. Which error would be more disruptive to a robot seeking a lamp?"
   },
   pid: {
+    summary: "A bump knocks a simulated robot off its line. Adjust the proportional, integral and derivative gains to see how quickly it recovers and whether it swings past the line before settling.",
     intro: "A line follower tries to keep the stripe centered at zero. The blue trace shows lateral position in centimeters and the yellow trace shows the correction error, calculated as target minus position. At two seconds a bump knocks the robot 4 cm sideways.",
     tryIt: "Set P to 2 and I and D to zero. The blue position should match the red reference run. Increase P, then try adding D while watching how many times the robot crosses the center. Finally add a little I and compare the final errors.",
     explain: "Every run includes the same drag and steady sideways drift. P responds to the current error, D resists rapid changes and I accumulates persistent errors. A small final error can hide large swings earlier in the run, so compare the whole trace before choosing a setting."
   },
   filters: {
+    summary: "Compare two ways to smooth a noisy sensor signal. Change how often you sample and how much you average, then measure how long each filter takes to register a sudden change.",
     intro: "At two seconds the underlying sensor signal jumps from 30 to 90 counts. The blue trace shows what a noisy sensor reports. The other traces show two ways of smoothing the readings, an exponential moving average (EMA) and a sliding mean.",
     tryIt: "Turn noise down to zero and set the window to five samples. Lower α from 1 to 0.2, then double the sampling rate without changing either filter. Compare how long each trace takes to cross 60 counts. Add noise back and look at the flat parts of the signal.",
     explain: "Lag here is the time from the step to the first sample at or above the halfway level. Noise can push one sample over that level early. A smoother line can be easier to interpret while still costing the robot valuable time before a turn."
   },
   segmentation: {
+    summary: "How red does a pixel have to be to count as part of a target? Adjust the cutoff and compare the original image with a black-and-white mask that shows which pixels passed the test.",
     intro: "The image on the left is a built-in sample with two reddish circles and a white highlight. The mask on the right shows which pixels pass a simple color test. You can try the experiment without a camera.",
     tryIt: "Lower the threshold to zero, then raise it slowly. Notice which circle disappears first and whether the white highlight ever appears in the mask. Try to isolate just the brighter red circle.",
     explain: "For each pixel, subtract the larger of its green and blue values from red. Only scores above the threshold turn white in the mask. A bright white pixel scores near zero because all three channels are similar. The percentage measures selected area, so it cannot tell you how many objects you found."
   },
   pwm: {
+    summary: "Watch a motor driver switch power on and off, then adjust how long it stays on during each cycle. Add a load to see why the same signal can produce different motor speeds.",
     intro: "A motor driver can change how much power reaches a DC motor by switching the supply on and off. The blue line shows three periods of a 5 V signal. Duty cycle tells you what fraction of each period the switch stays on.",
     tryIt: "Set the load to zero and compare 25% duty with 75%. Then hold duty steady and increase load until the speed reaches zero. Watch what happens to the waveform as you change the load.",
     explain: "Average voltage equals 5 V times the duty fraction. For illustration, the speed estimate subtracts the load percentage from the duty percentage and stops at zero. Actual speed depends on the motor and drivetrain. A hobby servo uses a different signal to request a position."
   },
   gears: {
+    summary: "Choose the number of teeth on two gears and compare how fast they turn. Swap their sizes to see how much turning force you gain or lose as the output speed changes.",
     intro: "The blue gear drives the yellow gear at a fixed input speed of 120 rpm. Each tooth on the driver pushes one tooth on the output, so a larger output gear needs more input turns to complete a revolution.",
     tryIt: "Compare a 12-tooth driver and a 36-tooth output with the reverse arrangement. Then set both gears to 24 teeth. In each case, predict how many turns the output makes during one turn of the driver.",
     explain: "The displayed ratio divides output teeth by driver teeth. A ratio of 3 to 1 gives one third of the speed and ideally three times the torque, with the gears turning in opposite directions. Real gears lose some energy to friction."
   },
   states: {
+    summary: "Guide a delivery cart through a crossing by sending it signals about obstacles and when to restart. Try the same signal in different states to see how the cart’s history affects its next move.",
     intro: "This delivery cart remembers whether it is waiting to go, moving or stopped after an obstacle. The highlighted box shows the current state. Each button sends one event, and the transition below records the previous state, the event and the result.",
     tryIt: "Send Clear, then Obstacle, then Clear again. Why did the same signal have a different effect the second time? Now send Restart and check whether the cart starts moving immediately.",
     explain: "After an obstacle, the cart needs an explicit restart to return to Waiting and another clear signal to move. This separates an operator’s acknowledgment from the sensor’s report that the way is clear. An event that has no effect leaves the state unchanged."
   },
   odometry: {
+    summary: "Compare a robot’s actual path with the route it estimates from its wheels. Introduce a small steering measurement error and see how far apart the two paths end up as the robot travels farther.",
     intro: "The robot travels straight along the yellow line, but its wheel measurements make it think it’s turning. The blue path shows where it believes it went. Heading bias adds a small angle for every meter traveled, even if the wheels keep moving straight.",
     tryIt: "Start at zero bias so both paths coincide. Set the bias to 5° per meter, then increase the distance from 2 to 8 meters. Reverse the sign of the bias and compare the two error readings.",
     explain: "Position error is the straight-line distance between the endpoints. Heading error is the difference in orientation, with positive angles turning counterclockwise. Reversing the bias mirrors the curve, so the angle changes sign while the distance stays the same. The view fits both paths using the same scale in each direction."

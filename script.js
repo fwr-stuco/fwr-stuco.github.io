@@ -192,10 +192,14 @@ function labPage(name) {
 
 function demoIndex() {
   const groups = [...new Set(Object.values(demos).map(d => d[0]))];
-  return '<h1>Interactive demos</h1><p>Try a model, change one input and compare the result. Each demo has a presentation view.</p>' +
-    actions(groups.map(g => link('#' + g, g))) + groups.map(g => '<h2 id="' + g + '">' + g + '</h2><div class="cards">' +
-      sessions.filter(s => s.demo && demos[s.demo][0] === g).map(s => '<article class="card"><h3>' + demo(s) + '</h3><p>' + demos[s.demo][2] + '</p>' +
-        actions([lecture(s), ...s.labs.map(lab)]) + '</article>').join('') + '</div>').join('');
+  return '<h1>Interactive demos</h1>' +
+    '<p>Explore how a robot moves, senses its surroundings and decides what to do next. These experiments run in your browser, so you can try them without a robot or an Arduino setup.</p>' +
+    '<p>Open a demo and make a prediction before changing a setting. Each experiment includes a guided activity, an explanation of the results and a presentation view for class.</p>' +
+    groups.map(group => {
+      const cards = sessions.filter(s => s.demo && demos[s.demo][0] === group)
+        .map(s => `<article class="card"><h3>${demo(s)}</h3><p>${demoGuides[s.demo].summary}</p></article>`);
+      return `<h2 id="${group}">${group}</h2><div class="cards">${cards.join('')}</div>`;
+    }).join('');
 }
 
 function render() {
