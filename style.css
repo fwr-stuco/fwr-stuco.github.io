@@ -95,6 +95,18 @@ body {
 }
 .card h3 { margin: 0; }
 .card p { margin: 0; color: var(--text-1); }
+.demo-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: auto;
+  padding-top: .4rem;
+  font-size: .85rem;
+  font-weight: 600;
+}
+.demo-topics span { padding: .1rem .45rem; border-radius: var(--radius-small); }
+.lecture-label { color: #b8daff; background: #263b54; }
+.lab-label { color: #9ce6ca; background: #1d403b; }
 .card a.button {
   display: inline-block; text-decoration: none; background: var(--accent-blue); color: #fff; padding: 6px 10px; border-radius: var(--radius-small); transition: transform 0.1s ease, box-shadow 0.2s ease;
   margin-top: auto;
