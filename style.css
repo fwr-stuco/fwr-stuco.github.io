@@ -211,6 +211,12 @@ a { color: var(--link); }
 .welcome .meeting-summary { margin: .75rem 0; }
 .welcome .meeting-summary strong { color: #b8daff; }
 .welcome p:last-child { margin-bottom: 0; }
+.home-resources h2 { font-size: 1.2rem; }
+.home-resources .actions { margin-top: auto; padding-top: .5rem; }
+.home-resources .actions a { font-size: .94rem; padding-inline: .5rem; }
+@media (min-width: 561px) and (max-width: 879px) {
+  .home-resources { grid-template-columns: 1fr; grid-auto-rows: auto; }
+}
 .welcome img { width: 100%; border-radius: var(--radius); }
 .panel, .experiment, #topics { padding: 1rem; margin-block: 1rem; border-radius: var(--radius); background: var(--card-bg); }
 .panel { border-left: 4px solid var(--link); }

@@ -107,8 +107,33 @@ function home() {
     '<p>In this student-taught course at Carnegie Mellon, you’ll build and program a Romi robot from the ground up, even if you’ve never written a line of code.</p></div>' +
     '<img src="assets/collage.jpg" alt="Fun With Robots course projects and lab sessions"></div>' +
     '<section class="panel">' + current + (active ? '<p>You’re working on the ' + lab(active.intro) + ' lab.</p>' : '') + '</section>' +
-    actions(['schedule', 'labs', 'arduino', 'demos'].map(pageLink)) +
-    '<p>Once you get your robot kit, bring it to every class. You’ll find details on attendance and lab checkoffs in ' + pageLink('about') + '.</p>';
+    `<section class="cards home-resources" aria-label="Student resources">
+      <article class="card">
+        <h2>Getting started</h2>
+        <p>Set up Arduino on your computer or try steering Romi in your browser before you have a kit.</p>
+        <div class="actions">
+          <a href="arduino.html#start">Arduino setup</a>
+          <a href="demo.html?id=drive">Drive simulator</a>
+        </div>
+      </article>
+      <article class="card">
+        <h2>Lab help</h2>
+        <p>If your sketch won’t upload or Romi won’t move, try the troubleshooting guide or ask a question on Discord.</p>
+        <div class="actions">
+          <a href="arduino.html#help">Troubleshooting</a>
+          <a href="https://discord.gg/e2RsFzUMMG">Course Discord</a>
+        </div>
+      </article>
+      <article class="card">
+        <h2>Roboclub</h2>
+        <p>Curious about building your own robot? Explore CMU’s student-run makerspace and see what members have built.</p>
+        <div class="actions">
+          <a href="https://roboclub.org/">Visit Roboclub</a>
+          <a href="https://roboclub.org/projects/">Projects</a>
+        </div>
+      </article>
+    </section>
+    <p>Once you get your robot kit, bring it to every class. Check the <a href="schedule.html">schedule</a> for upcoming labs and <a href="about.html">Course Info</a> for attendance and checkoffs.</p>`;
 }
 
 function schedule() {
