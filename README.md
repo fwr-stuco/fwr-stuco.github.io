@@ -59,3 +59,10 @@ done
 Before publishing, verify IDE setup, save/reopen and USB upload on Windows,
 macOS and Baker 140A machines. Check that lab backups survive logout. Confirm
 kit wiring, display, servo travel and each diagnostic on a secured Romi.
+
+## Homepage photos
+
+The rows in `gallery.js` use the original photo proportions. Keep matching WebP
+filenames in `assets/photos/thumbs/` (480 px long edge) and `assets/photos/`
+(1440 px long edge). The viewer loads the larger size on demand. Full-resolution
+sources in `assets/photos/originals/` are local only and excluded from Git.

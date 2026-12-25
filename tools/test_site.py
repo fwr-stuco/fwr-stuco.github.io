@@ -89,11 +89,32 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright()
     print(len(seen), len(links), errors)
     assert not errors and len(seen) == 34
 
+    p.goto(base + "index.html")
+    thumbnails = p.locator(".collage img")
+    assert thumbnails.count() == 13
+    viewer = p.locator(".photo-viewer")
+    for width in (320, 1280):
+        p.set_viewport_size(dict(width=width, height=750))
+        assert thumbnails.evaluate_all("""images => images.every(img =>
+            img.naturalWidth && img.alt && getComputedStyle(img).objectFit === 'contain'
+        )""")
+        p.locator(".collage button").first.click()
+        for thumb in thumbnails.all():
+            full = viewer.locator("img")
+            assert full.get_attribute("alt") == thumb.get_attribute("alt")
+            full.evaluate("img => img.decode()")
+            assert viewer.evaluate("el => el.scrollWidth <= el.clientWidth")
+            p.keyboard.press("ArrowRight")
+        p.keyboard.press("ArrowLeft")
+        assert viewer.locator("span").inner_text() == "13 of 13"
+        p.keyboard.press("Escape")
+        assert not viewer.is_visible()
+
     p.goto(base + "schedule.html")
     assert p.locator(".meeting").count() == 15
     for page in ("index", "labs", "schedule"):
         p.goto(base + page + ".html")
-        assert not p.locator("dialog, input[type=search]").count()
+        assert not p.locator("input[type=search]").count()
         for width, height in ((320, 740), (881, 900), (1440, 1400)):
             p.set_viewport_size(dict(width=width, height=height))
             footer = p.locator("footer")
