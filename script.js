@@ -151,6 +151,16 @@ function experiment(s) {
   return '<section class="experiment"><h2>' + demos[s.demo][1] + '</h2><div id="simulation"></div></section>';
 }
 
+function readingLink(session, direction) {
+  if (!session) return '';
+  const previous = direction === 'prev';
+  return `<a rel="${direction}" href="lecture.html?id=${session.id}"
+    aria-label="${previous ? 'Previous' : 'Next'} reading: ${session.title}">
+    <span aria-hidden="true">${previous ? '←' : '→'}</span>
+    <span>${session.title}</span>
+  </a>`;
+}
+
 function lecturePage(s) {
   const r = readings[s.id],
     index = sessions.indexOf(s);
@@ -166,7 +176,7 @@ function lecturePage(s) {
     (s.demo ? experiment(s) + actions([link('demo.html?id=' + s.demo, 'Open the guided experiment')]) : '') +
     '<h2>In the lab</h2>' + milestone(s) + '<p>' + r.lab + '</p>' + actions([...s.labs.map(lab), api(r.api)]) +
     '<h2>Go further</h2><p>' + r.more + '</p><nav class="pager" aria-label="Adjacent lectures">' +
-    (index ? '← ' + lecture(sessions[index - 1]) : '') + (sessions[index + 1] ? '<span>' + lecture(sessions[index + 1]) + ' →</span>' : '') + '</nav></article></div>';
+    readingLink(sessions[index - 1], 'prev') + readingLink(sessions[index + 1], 'next') + '</nav></article></div>';
 }
 
 function labPage(name) {

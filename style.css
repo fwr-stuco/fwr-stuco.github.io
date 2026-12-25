@@ -226,8 +226,34 @@ a { color: var(--link); }
 .meeting p, .panel p { margin: .3em 0; }
 .meeting time { font-weight: bold; }
 .upcoming { background: var(--card-bg); box-shadow: inset 4px 0 var(--link); }
-.actions, .pager { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; margin-block: .45rem; }
-.pager { justify-content: space-between; margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+.actions { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; margin-block: .45rem; }
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+.pager a {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  justify-self: start;
+  padding-block: .5rem;
+  text-decoration: none;
+}
+.pager a span:last-child { text-decoration: underline; }
+.pager a[rel="next"] {
+  grid-column: 2;
+  justify-self: end;
+  flex-direction: row-reverse;
+  text-align: right;
+}
+@media (max-width: 600px) {
+  .pager { grid-template-columns: 1fr; gap: .25rem; }
+  .pager a[rel="next"] { grid-column: 1; }
+}
 .actions a, button { font: inherit; color: #b8daff; padding: .32rem .65rem; background: #202d42; border-radius: var(--radius-small); border: 1px solid #475c76; cursor: pointer; text-decoration: none; }
 .meeting .actions, .experiment .actions, .card .actions { margin-bottom: 0; }
 .panel > :first-child, #simulation > p:first-child { margin-top: 0; }
