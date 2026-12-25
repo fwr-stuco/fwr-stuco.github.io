@@ -199,7 +199,7 @@ function demoIndex() {
       const cards = sessions.filter(s => s.demo && demos[s.demo][0] === group)
         .map(s => `<article class="card">
           <h3>${demo(s)}</h3>
-          <p>${demoGuides[s.demo].summary}</p>
+          <p>${demoGuides[s.demo]?.summary || demos[s.demo][2]}</p>
           <div class="demo-topics">
             <span class="lecture-label">${s.title}</span>
             ${s.labs.map(name => `<span class="lab-label">${name} Lab</span>`).join('')}

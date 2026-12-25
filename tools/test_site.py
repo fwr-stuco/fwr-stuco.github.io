@@ -51,6 +51,17 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server, sync_playwright()
             assert p.locator(".loop").count() == int(url.endswith("id=intro"))
             assert p.get_by_role("heading", name="What you’ll learn").count() == 1
             assert p.locator("article .lead").inner_text().strip()
+        if url.endswith("/demos.html"):
+            descriptions = p.locator(".card p").all_inner_texts()
+            assert len(descriptions) == 10
+            assert all(len(text.strip()) > 80 and "undefined" not in text for text in descriptions)
+            # Simulate an older cached curriculum without the card summaries.
+            p.evaluate("""() => {
+                for (const guide of Object.values(demoGuides)) delete guide.summary;
+                main.innerHTML = demoIndex();
+            }""")
+            fallback = p.locator(".card p").all_inner_texts()
+            assert len(fallback) == 10 and all(text.strip() and "undefined" not in text for text in fallback)
         if "demo.html?" in url:
             assert p.locator('[data-action="present"]').count() == 1
             assert not p.locator('a[href$="#present"]').count()
