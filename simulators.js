@@ -140,23 +140,34 @@ function mountDemo(root, id) {
         const pts = Array.from({
           length: 121
         }, (_, i) => point(time * i / 120));
-        const scale = 135 / Math.max(15, ...pts.flat().map(Math.abs));
+        // At ±20 cm/s over six seconds, travel stays within ±120 cm
+        // forward and ±76 cm sideways, including reverse turns.
+        const scale = 1.8; // canvas units per centimeter
         const screen = pts.map(([x, y]) => [360 + x * scale, 170 - y * scale]);
         const [x, y] = screen.at(-1);
-        dot(360, 170, 6, gold);
         path(screen, blue);
+        dot(360, 170, 6, gold);
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(-w * time);
-        path([
-          [-12, -12],
-          [16, 0],
-          [-12, 12],
-          [-12, -12]
-        ], red, 5);
+        ctx.beginPath();
+        ctx.moveTo(17, 0);
+        ctx.lineTo(-13, -12);
+        ctx.lineTo(-7, 0);
+        ctx.lineTo(-13, 12);
+        ctx.closePath();
+        ctx.fillStyle = red;
+        ctx.fill();
+        ctx.strokeStyle = '#13171f';
+        ctx.lineWidth = 2;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
         ctx.restore();
         label('Start', 16, 32, gold);
         label('Heading', 16, 62, red);
+        const barEnd = 16 + 50 * scale;
+        path([[16, 312], [16, 322], [barEnd, 322], [barEnd, 312]], white, 2);
+        label('50 cm', 16, 302);
         result = { Time: round(time) + ' s', 'X position': round(pts.at(-1)[0]) + ' cm', 'Y position': round(pts.at(-1)[1]) + ' cm', Heading: round(w * time * 180 / Math.PI) + '°' };
         break;
       }

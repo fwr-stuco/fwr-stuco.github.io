@@ -232,7 +232,7 @@ const demoGuides = {
     summary: "Set the speed of each wheel and watch Romi trace a path. Try making a wide turn, then see if you can get the robot to spin in place without moving its center.",
     intro: "Romi steers by changing the speeds of its two wheels. The blue line traces the point halfway between them, and the red arrow shows which way the robot faces. It starts at the yellow dot facing right, with the wheels 15 cm apart in this model.",
     tryIt: "Set both wheels to 10 cm/s and press Play. Keep the right wheel at 10 while you lower the left to 5, then 0, then −10. Step through the last run slowly and watch the heading even if the position stays the same.",
-    explain: "The average wheel speed determines how fast the midpoint moves, while the difference determines how quickly Romi turns. Positive headings turn counterclockwise from the right. The view zooms to fit the path, so use the X and Y readings to compare distances across runs."
+    explain: "The average wheel speed determines how fast the midpoint moves, while the difference determines how quickly Romi turns. Positive headings turn counterclockwise from the right. The scale stays fixed as you change speeds. Use the 50 cm bar to compare how far Romi travels on each run."
   },
   divider: {
     summary: "Change the resistance of a light sensor to simulate a brighter or dimmer room. Follow the change from the voltage at the wire to the number your Arduino sketch reads.",
